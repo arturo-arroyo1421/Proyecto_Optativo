@@ -78,7 +78,8 @@ Para cada fuente se registran, cuando estén disponibles:
 │   └── equipoA_vernier.png
 │
 └── data/
-    └── README.md        (los registros crudos se mantienen solo localmente)
+    ├── README.md
+    └── experimental/    (copias anónimas; originales y PhysioNet solo localmente)
 ```
 
 Los registros experimentales se identifican únicamente con códigos anónimos
@@ -198,7 +199,10 @@ El código disponible en `src/` se utiliza únicamente como **herramienta de vis
 
 ## Datos fisiológicos
 
-Los archivos crudos de BIOPAC, Vernier y PhysioNet **no se incluyen en este repositorio público**.
+Se incluyen únicamente las **copias anónimas** de los registros de BIOPAC y Vernier
+(`data/experimental/`, sujeto codificado `S1`), que contienen sólo tiempo y señal.
+Los archivos originales exportados por cada equipo **no se incluyen**. El registro de
+PhysioNet tampoco: se descarga de la base pública (ver `data/README.md`).
 
 No deben publicarse nombres ni otros datos identificables de los voluntarios.
 

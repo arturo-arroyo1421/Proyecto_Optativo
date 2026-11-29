@@ -1,6 +1,12 @@
-# Datos fisiológicos crudos
+# Datos fisiológicos
+# Se suben SOLO las copias anónimas (sujeto codificado S1); los originales
+# (con nombres de voluntarios) y el registro de PhysioNet se quedan locales.
 data/*
 !data/README.md
+!data/experimental/
+data/experimental/*
+!data/experimental/biopac_equipoA_S1.csv
+!data/experimental/vernier_equipoA_S1_DII.csv
 
 # BIOPAC y archivos binarios comunes
 *.acq
