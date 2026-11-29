@@ -1,6 +1,12 @@
-# Datos fisiológicos crudos
+# Datos fisiológicos
+# Se suben SOLO las copias anónimas (sujeto codificado S1); los originales
+# (con nombres de archivo de la sesión, .cmbl y capturas) se quedan locales.
 data/*
 !data/README.md
+!data/experimental/
+data/experimental/*
+!data/experimental/vernier_equipoA_S1.csv
+!data/experimental/arduino_equipoA_S1_*.csv
 
 # BIOPAC y archivos binarios comunes
 *.acq

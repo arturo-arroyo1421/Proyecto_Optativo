@@ -54,4 +54,4 @@ git log --oneline --graph
 - nombres de voluntarios;
 - datos personales;
 - archivos fisiológicos crudos identificables;
-- archivos `.cmbl` o CSV crudos de las sesiones.
+- archivos `.cmbl` o CSV originales de las sesiones (sí las copias anónimas).

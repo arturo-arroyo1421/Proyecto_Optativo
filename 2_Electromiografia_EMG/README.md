@@ -77,7 +77,8 @@ Para cada sistema se registran, cuando estén disponibles:
 │   └── equipoA_arduino.png
 │
 └── data/
-    └── README.md        (los registros crudos se mantienen solo localmente)
+    ├── README.md
+    └── experimental/    (copias anónimas; los originales se mantienen solo localmente)
 ```
 
 Los registros experimentales se identifican únicamente con códigos anónimos
@@ -155,6 +156,8 @@ decide dónde empieza y termina cada contracción; no hay detección automática
 
 ## Datos fisiológicos
 
-Los archivos crudos de Vernier y Arduino **no se incluyen en este repositorio público**.
+Se incluyen únicamente las **copias anónimas** de los registros de Vernier y Arduino
+(`data/experimental/`, sujeto codificado `S1`), que contienen sólo tiempo y señal.
+Los archivos originales exportados por cada equipo **no se incluyen**.
 
 No deben publicarse nombres ni otros datos identificables de los voluntarios.
