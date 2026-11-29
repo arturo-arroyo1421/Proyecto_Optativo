@@ -1,0 +1,7 @@
+numpy
+pandas
+matplotlib
+scipy
+pyserial
+ipykernel
+ipympl
