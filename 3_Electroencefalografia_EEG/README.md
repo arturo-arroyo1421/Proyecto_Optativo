@@ -69,15 +69,15 @@ Para cada fuente se registran, cuando estén disponibles:
 │
 ├── resultados/
 │   ├── README.md
-│   ├── equipoX_physionet.png
-│   ├── equipoX_biopac.png
-│   └── equipoX_backyard_brains.png
+│   ├── equipoA_physionet.png
+│   ├── equipoA_biopac.png
+│   └── equipoA_backyard_brains.png
 │
 └── data/
-    └── README.md        (los registros crudos se mantienen solo localmente)
+    └── README.md      
 ```
 
-Los registros experimentales se identifican únicamente con códigos anónimos (`equipoX`, sujeto `S1`); no se publican nombres ni datos identificables de voluntarios.
+Los registros experimentales se identifican únicamente con códigos anónimos, no se publican nombres ni datos identificables de voluntarios.
 
 ## Instalación
 

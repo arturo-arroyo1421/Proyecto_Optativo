@@ -2,27 +2,29 @@
 
 ## Objetivo
 
-Validar el procedimiento de filtrado y análisis espectral que después se aplicará a los registros experimentales de BIOPAC y Backyard Brains.
+Aprender y validar el procedimiento que después se aplicará a los registros de BIOPAC y Backyard Brains.
 
 ## Datos de PhysioNet
 
-Para esta práctica se utilizará un registro de la **Sleep-EDF Database Expanded** (o la base de datos EEG asignada en PhysioNet).
-
-Base de datos:
+Para esta práctica se utilizará un registro de la **Sleep-EDF Database Expanded** de PhysioNet:
 
 https://physionet.org/content/sleep-edfx/1.0.0/
 
-El programa está configurado para trabajar con un segmento de referencia (canal `Fpz-Cz`, $F_s = 100\text{ Hz}$).
+El programa está configurado inicialmente para trabajar con el registro polisomnográfico de referencia:
+
+```text
+SC4001E0-PSG.edf
+```
 
 ## Actividad
 
 1. Abrir el registro asignado con `src/visualizar_physionet.py`.
 2. Anotar:
-   - identificador anónimo del registro;
-   - canal (`Fpz-Cz`);
-   - frecuencia de muestreo ($100\text{ Hz}$);
-   - unidades ($\mu\text{V}$).
-3. Seleccionar un segmento de aproximadamente 10 a 30 s con:
+   - registro;
+   - canal;
+   - frecuencia de muestreo;
+   - unidades.
+3. Seleccionar un segmento de aproximadamente 10 con:
    - línea basal razonablemente estable;
    - ausencia de saturación o artefactos grandes de movimiento.
 4. Aplicar filtrado digital pasabanda ($0.5\text{--}45\text{ Hz}$) y calcular la Densidad Espectral de Potencia (PSD).
