@@ -101,27 +101,116 @@ Criterios utilizados:
 
 ## 4. Discusión
 
-1. ¿En cuál registro fue más sencillo identificar las contracciones? ¿Por qué?
-2. ¿Por qué no pueden compararse directamente las amplitudes de ambos sistemas? ¿Qué dato
-   haría falta para expresar la señal de Arduino en mV en la piel?
-3. Vernier tiene mejor SNR pero una frecuencia mediana de ~12 Hz; Arduino tiene la frecuencia
-   mediana esperada (~100 Hz) pero casi toda su potencia en reposo es interferencia. ¿Qué
-   elemento de cada cadena de adquisición explica cada resultado?
-4. ¿Por qué la interferencia aparece en 120 Hz y no en 60 Hz? ¿Qué etapa podría producir
-   esa duplicación de frecuencia?
-5. ¿Qué diferencias pueden explicarse por la colocación de los electrodos y cuáles por el
-   sensor y la cadena de adquisición?
-6. Antes de aplicar filtrado digital, ¿qué problema intentaría corregir primero en la
-   adquisición con Arduino? (por ejemplo: referencia/tierra del sensor, longitud y trenzado de
-   cables, alimentación de la laptop desde la red, contacto de los electrodos).
-7. ¿Se puede evaluar fatiga muscular con alguno de los dos registros? Justifique.
+**1. ¿En cuál registro fue más sencillo identificar las contracciones? ¿Por qué?**
+
+En Vernier. Cada contracción se distingue con claridad del reposo, con una SNR de 14.7 dB en las
+breves y de 16.9 dB en la sostenida, y menos del 1 % de la potencia en reposo corresponde a la
+red eléctrica. En Arduino la señal en reposo no es plana: oscila con unas 180 cuentas pico a
+pico por la interferencia, y las contracciones breves sólo se reconocen por los picos que
+sobresalen de esa banda (SNR cruda de 2.9 dB). Es probable que por esta razón las contracciones
+breves de Arduino resulten más cortas (0.37 frente a 0.45 s): el inicio y el final de cada una
+quedan ocultos dentro de la interferencia. En cambio, el periodo entre contracciones fue casi
+igual en ambos sistemas (1.10 y 1.07 s), lo que indica que el protocolo se repitió de la misma
+forma.
+
+**2. ¿Por qué no pueden compararse directamente las amplitudes de ambos sistemas? ¿Qué dato haría falta para expresar la señal de Arduino en mV en la piel?**
+
+Porque cada sistema reporta una magnitud distinta. Vernier entrega mV calibrados de fábrica,
+mientras que Arduino entrega cuentas de un ADC de 10 bits. Con la referencia de 5 V, una cuenta
+equivale a unos 4.89 mV a la entrada del ADC, pero ese voltaje ya pasó por todas las etapas del
+sensor. Para expresarlo en mV en la piel haría falta la ganancia total del sensor y saber qué
+hace cada etapa (por ejemplo, si rectifica la señal o le suma un nivel de offset). Como el modelo
+del sensor no se registró, la ganancia tendría que obtenerse de su hoja de datos o medirse
+aplicando una señal de amplitud conocida en la entrada de los electrodos. Además, los registros
+no fueron simultáneos y la colocación de los electrodos pudo cambiar entre una sesión y otra.
+
+**3. Vernier tiene mejor SNR pero una frecuencia mediana de ~12 Hz; Arduino tiene la frecuencia mediana esperada (~100 Hz) pero casi toda su potencia en reposo es interferencia. ¿Qué elemento de cada cadena de adquisición explica cada resultado?**
+
+En Vernier, el sensor. Se usó el sensor de **ECG** y no uno de EMG, y su ancho de banda está
+pensado para el ECG: menos del 1 % de la potencia queda arriba de 100 Hz, por lo que la mayor
+parte del espectro de la EMG (≈ 20–450 Hz) se pierde. Ese mismo ancho de banda angosto explica la
+buena SNR, porque también deja fuera los 60 Hz y sus armónicos. La señal permite ver *cuándo* hay
+contracción, pero no representa la EMG completa. En Arduino ocurre lo contrario: la cadena no
+limita la banda (sin las componentes de la red, la frecuencia mediana es de 100.6 Hz, dentro del
+intervalo típico de 50–150 Hz), pero tampoco rechaza la interferencia, que se acopla a través de
+los cables, de la referencia del sensor o de la alimentación y llega a representar el 99.7 % de
+la potencia en reposo.
+
+**4. ¿Por qué la interferencia aparece en 120 Hz y no en 60 Hz? ¿Qué etapa podría producir esa duplicación de frecuencia?**
+
+Cuando una señal de 60 Hz pasa por una rectificación de onda completa, la parte negativa de cada
+ciclo se invierte y la forma resultante se repite dos veces por cada periodo de la red, así que su
+componente principal queda en 120 Hz. La duplicación podría producirse en el propio sensor, ya que
+muchos sensores de EMG de bajo costo incluyen una etapa de rectificación para entregar la
+envolvente, o en la fuente que lo alimenta, cuyo rizado después del rectificador también tiene
+120 Hz. Que la señal en reposo sea siempre positiva (entre ~0 y ~190 cuentas) es compatible con
+una salida rectificada. Sin el modelo del sensor no es posible confirmar cuál de las dos etapas es
+la responsable.
+
+**5. ¿Qué diferencias pueden explicarse por la colocación de los electrodos y cuáles por el sensor y la cadena de adquisición?**
+
+La colocación influye en la amplitud de la señal, en qué fibras musculares se registran y en la
+contaminación por músculos vecinos. También influye en la cantidad de interferencia que se acopla,
+porque esta depende del contacto de los electrodos y de la posición de la referencia. Como no se
+anotaron ni el músculo ni la colocación, estas diferencias no pueden cuantificarse. Al movimiento
+de los cables o de los electrodos se pueden atribuir el cambio de nivel en Arduino a los 40.3 s y
+el cambio de amplitud de la interferencia a los 42 s. En cambio, el sensor y la cadena explican el
+contenido en frecuencia (≈ 12 frente a ≈ 100 Hz), las unidades, la diferencia de SNR y la
+presencia de 120 Hz. Las duraciones y el periodo de las contracciones dependen sobre todo del
+sujeto y del protocolo, y por eso fueron parecidos en ambos sistemas.
+
+**6. Antes de aplicar filtrado digital, ¿qué problema intentaría corregir primero en la adquisición con Arduino?**
+
+La interferencia de la red. El diagnóstico con filtros *notch* muestra su magnitud: al quitar
+60 Hz y sus armónicos, la SNR de las contracciones breves sube de 2.9 a 25.9 dB, es decir, la EMG
+sí está presente y lo que la oculta es la interferencia. Lo primero sería revisar que el electrodo
+de referencia esté bien colocado sobre una zona ósea y conectado a la misma tierra que el Arduino,
+trabajar con la laptop desconectada del cargador, usar cables cortos y trenzados, y preparar la
+piel para mejorar el contacto. Es preferible eliminar la interferencia en la adquisición y no con
+filtros *notch*, porque los armónicos de 60 Hz caen justamente en la banda donde la EMG concentra
+su potencia y filtrarlos también quita parte de la señal.
+
+**7. ¿Se puede evaluar fatiga muscular con alguno de los dos registros? Justifique.**
+
+Con Vernier no. La fatiga se reconoce porque la frecuencia mediana disminuye durante una
+contracción sostenida, pero en este registro la frecuencia mediana depende del corte del sensor y
+no del músculo; por eso el cambio de 11.7 a 19.5 Hz no puede interpretarse. Con Arduino sí es
+posible en principio, porque el sistema conserva el espectro de la EMG. Sin la interferencia, la
+frecuencia mediana pasó de 98.6 Hz en los primeros 5 s a 106.4 Hz en los últimos, así que no
+hay evidencia de fatiga en esta contracción de 20 s, que probablemente no fue lo bastante intensa
+ni larga para producirla. Aun así, el resultado se obtuvo después de retirar los armónicos de la
+red y con una sola contracción, por lo que sólo es orientativo. Para evaluar fatiga se
+necesitaría una contracción más larga, a un porcentaje fijo de la contracción voluntaria máxima,
+y un registro sin interferencia.
 
 ## 5. Figuras
 
-- `resultados/equipoA_vernier.png`
-- `resultados/equipoA_arduino.png`
+![Vernier](../resultados/equipoA_vernier.png)
+
+*Figura 1. Vernier, sujeto S1: señal `Potencial` (gris) con su envolvente RMS de 100 ms (azul).
+En naranja se muestran las contracciones marcadas y en verde el segmento de reposo de referencia
+(16.5–19.5 s).*
+
+![Arduino](../resultados/equipoA_arduino.png)
+
+*Figura 2. Arduino, sujeto S1: señal cruda del ADC (gris) con su envolvente RMS (azul), las
+contracciones marcadas (naranja) y el reposo de referencia (verde). La banda gris de 0 a ~190
+cuentas, presente durante todo el registro, es la interferencia de la red.*
 
 ## 6. Conclusión instrumental
 
-Explique brevemente qué aprendió el equipo sobre adquisición, documentación, calidad y
-comparación de señales EMG.
+Se registró la EMG del mismo sujeto con dos sistemas siguiendo el mismo protocolo, y ambos
+coincidieron en lo que depende del protocolo: el periodo entre contracciones breves (1.10 y
+1.07 s) y la duración de la contracción sostenida (18.6 y 20.1 s). En lo demás se comportaron de
+manera opuesta. Vernier dio una señal limpia (SNR ≈ 15 dB) porque el sensor de ECG recorta la
+banda, pero por esa misma razón perdió el contenido en frecuencia de la EMG. Arduino conservó ese
+contenido (frecuencia mediana ≈ 100 Hz), pero la interferencia de la red dominó el registro. Esto
+mostró que la SNR por sí sola no basta para juzgar un sistema: también hay que revisar qué parte
+de la señal deja pasar.
+
+En cuanto a documentación, la falta de datos como el músculo, la colocación de los electrodos y
+el modelo del sensor de Arduino impidió convertir las cuentas a mV y confirmar el origen de la
+interferencia en 120 Hz. Revisar los cinco archivos de la sesión antes de elegir uno también fue
+necesario, ya que sólo uno estaba completo. Para una siguiente adquisición se propone usar un
+sensor diseñado para EMG, corregir la referencia y la alimentación del montaje con Arduino y
+anotar en la sesión todos los datos de la configuración.
